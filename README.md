@@ -6,14 +6,20 @@ Decodes NOAA Weather Radio SAME headers via RTL-SDR and writes alerts directly
 to a MeshHall SQLite database. The main bot then serves them via `!alerts` and
 `!alert <id>` with zero internet dependency.
 
-Runs as a separate systemd service alongside MeshHall. Both share the SQLite
-database safely via WAL mode.
+Runs as a separate systemd service alongside MeshHall. Both share the same
+SQLite database safely via WAL mode.
 
-> **Status:** Untested — hardware not yet available for validation. The decoder
+> **Status:** Untested - My hardware for validation isn't working. The decoder
 > logic is complete but has not been run against a live RTL-SDR + NOAA signal.
 > Contributions and test reports welcome.
 
 ---
+## Disclaimer
+There is no warranty of fitness of this code for any purpose. It was originally
+written to meet my needs of running on a Raspberry Pi 3B+, but likely will
+work on other Linux or Unix-like operating systems. 
+
+This code is developed with both human authoring and agentic assistance.
 
 ## Requirements
 
