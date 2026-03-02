@@ -1,6 +1,7 @@
 # MeshHall-SAME
 
-Standalone NOAA SAME/EAS alert decoder for [MeshHall](https://github.com/kgasso/meshhall).
+A NOAA SAME/EAS alert decoder for the [MeshHall](https://github.com/kgasso/meshhall)
+MeshCore bot.
 
 Decodes NOAA Weather Radio SAME headers via RTL-SDR and writes alerts directly
 to a MeshHall SQLite database. The main bot then serves them via `!alerts` and
