@@ -1,4 +1,4 @@
-# meshhall-same
+# MeshHall-SAME
 
 Standalone NOAA SAME/EAS alert decoder for [MeshHall](https://github.com/kgasso/meshhall).
 
