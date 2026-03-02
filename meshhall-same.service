@@ -1,0 +1,50 @@
+# meshhall-same.service
+# systemd unit for the NOAA SAME/EAS SDR decoder.
+# Runs independently of MeshHall - shares only the SQLite database by path.
+#
+# Installed and managed by install.sh. To change the NOAA frequency or
+# RTL-SDR device index, edit the ExecStart line below and run:
+#   sudo systemctl daemon-reload
+#   sudo systemctl restart meshhall-same
+#
+# Find your strongest NOAA WX frequency:
+#   https://www.weather.gov/nwr/station_listing
+#
+# Two RTL-SDR dongles? Duplicate this file with --device 1 and a different --freq.
+
+[Unit]
+Description=MeshHall SAME/EAS SDR Decoder
+# Start after meshhall so the database schema exists before we try to write alerts.
+# If meshhall is not installed or not used, remove the After/Wants lines.
+After=meshhall.service
+Wants=meshhall.service
+
+[Service]
+Type=simple
+User=meshhall-same
+Group=meshhall-same
+WorkingDirectory=__INSTALL_DIR__
+
+# __INSTALL_DIR__ and __DB_PATH__ are substituted by install.sh.
+# If installing manually, replace these with your actual paths.
+ExecStart=__INSTALL_DIR__/venv/bin/python __INSTALL_DIR__/same_decoder.py \
+    --db __DB_PATH__ \
+    --freq 162.550M \
+    --device 0
+
+# Restart on crash or error - not on clean exit (exit 0).
+# Prevents runaway restarts if the RTL-SDR dongle is unplugged.
+Restart=on-failure
+RestartSec=15
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=meshhall-same
+
+# RTL-SDR USB device access
+SupplementaryGroups=plugdev
+
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
